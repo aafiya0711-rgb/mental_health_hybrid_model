@@ -1,0 +1,8 @@
+services:
+  mental-health-app:
+    image: aafiya0711/mental-health-hybrid-ml:latest
+    build: .
+    container_name: mental-health-hybrid-ml
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

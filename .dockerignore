@@ -1,0 +1,24 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Git & IDE files
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Notebooks & local clutter
+*.ipynb
+*.md
+tests/
+
+# Rebuild artifacts cleanly inside the container image
+artifacts/*.joblib
+artifacts/*.json
+artifacts/*.csv
