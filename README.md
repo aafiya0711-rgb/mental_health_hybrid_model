@@ -89,38 +89,9 @@ Open `http://localhost:8501`.
 
 ## 3. Make It Available to Everyone on the Internet
 
-Choose any option below — all work directly with this folder:
 
-### Option A: Hugging Face Spaces (Free, Docker)
-1. Create a new Space on [huggingface.co/spaces](https://huggingface.co/spaces) and choose **Docker** SDK.
-2. Push this `mental_health_hybrid_ml/` folder to the Space repo.
-3. Add a variable `PORT=7860` in the Space settings (or update `app_port: 7860` in the Space README frontmatter).
-4. Your app gets a permanent public HTTPS URL.
-
-### Option B: Render (Free, Docker)
+### Render (Free, Docker)
 1. Push this folder to a GitHub repository.
 2. Go to [render.com](https://render.com) → **New → Web Service**, select your repo, and choose **Docker**.
 3. Render automatically builds `Dockerfile` and exposes your app on a public `https://*.onrender.com` URL.
 
-### Option C: Streamlit Community Cloud (Free, No Docker needed)
-1. Push this folder to GitHub.
-2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app**.
-3. Set main file path to `app/streamlit_app.py`.
-4. The app automatically trains artifacts on first boot if absent and serves a public URL.
-
-### Option D: Instant Temporary Link from Your Docker Container
-While `docker run -p 8501:8501 mental-health-hybrid-ml:latest` is running locally, share it globally using a tunnel such as Cloudflare Tunnel:
-
-```bash
-cloudflared tunnel --url http://localhost:8501
-```
-
----
-
-## Improvements Over the Original Monolithic Code
-- Fixed filename case mismatch (`Top_countries.pkl` vs `top_countries.pkl`) that breaks on Linux/Docker.
-- Unified cleaning logic across supervised and unsupervised pipelines (deduplication, negative `Physical_Activity_Hours` clipping).
-- Fixed evaluation typo where Tuned RF printed its test R² as its training R².
-- Added deterministic, risk-ordered semantic names to K-Means clusters instead of arbitrary cluster numbers.
-- Added exact **SHAP** local waterfall plots, readable feature tables, and precomputed global summary plots.
-- Added PCA 2D projection plotting the user's current input right inside the student cohort.
